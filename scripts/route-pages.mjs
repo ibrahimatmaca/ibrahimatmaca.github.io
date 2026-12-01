@@ -181,6 +181,12 @@ const pages = [
     description: 'Terms of use for Wada Closet, including subscriptions and the lifetime purchase. English and Turkish.',
     url: `${SITE}/wada-closet-terms`,
   },
+  {
+    file: 'pozita-privacy.html',
+    title: 'Pozita Privacy Policy | İbrahim Atmaca',
+    description: 'Privacy policy for Pozita: Pose Guide Camera. On-device camera guidance, Google AdMob ads and consent, and your rights. English and Turkish.',
+    url: `${SITE}/pozita-privacy`,
+  },
 ];
 
 function seoHead(page) {
