@@ -18,7 +18,7 @@ const englishContent = `
 
       <h2>1. Summary</h2>
       <ul>
-        <li>We do not run servers, user accounts or a user database for Pozita. We do not use analytics.</li>
+        <li>We do not run our own servers or user accounts for Pozita, and we do not use analytics tools. Purchase records are kept for us by RevenueCat under a random, anonymous ID (section 6).</li>
         <li>The camera image is analyzed on your device only. Face measurements are never stored or sent anywhere.</li>
         <li>The App can add photos to your library but never reads it.</li>
         <li>The free plan shows ads from Google AdMob, which may use an advertising identifier if you allow it. Premium removes ads.</li>
@@ -48,15 +48,17 @@ const englishContent = `
         Photos you take are processed on your device. On the free plan a small
         "Pozita" watermark is drawn on the saved photo. When you save a photo, the
         App asks for add-only access to your photo library: it can add the new
-        photo but cannot see, read or change any other photo. Photos are never
+        photo but cannot see, read or change any other photo. Saved photos keep
+        the camera's standard metadata (such as date, device model and exposure
+        settings); the App does not add your location. Photos are never
         uploaded to us. If you share a photo, it goes only where you choose to
         send it.
       </p>
 
       <h2>4. Data stored on your device</h2>
       <ul>
-        <li><strong>Sign in with Apple:</strong> if you sign in, the App keeps only the anonymous user identifier Apple provides, in the iOS Keychain on this device. The App does not ask Apple for your name or email address. No account is created on any server. Signing out, or stopping the use of your Apple ID with the App in iOS Settings, deletes this identifier.</li>
-        <li><strong>Preferences:</strong> settings such as camera side, timer, flash and light choices, onboarding progress and reminder choices, stored in the App's local settings.</li>
+        <li><strong>Sign in with Apple (optional):</strong> you can skip it. If you sign in, the App keeps only the anonymous user identifier Apple provides, in the iOS Keychain on this device. The App does not ask Apple for your name or email address. No account is created on any server. Signing out, or stopping the use of your Apple ID with the App in iOS Settings, deletes this identifier.</li>
+        <li><strong>Preferences:</strong> settings such as camera side, timer, flash and light choices, guide opacity, auto-capture, the goal you pick during onboarding, your favorite poses, onboarding progress and reminder choices, stored in the App's local settings.</li>
         <li><strong>Unlocked poses:</strong> the list of poses you unlocked with single purchases. It is stored on your device and, where iCloud sync is available for the App and you use iCloud, in Apple's iCloud key-value storage for this App, so your unlocks can survive a reinstall and reach your other devices. This copy contains only pose numbers and purchase counters. It is handled by Apple under its own privacy policy, and we cannot access it.</li>
         <li><strong>Reminders:</strong> if you allow notifications, the App can schedule local notifications on your device: a reminder one day before a free trial ends, and optional pose reminders (up to four a day, never at night). They are created on your device, use no server and send no data to us. You can turn them off in the App or in iOS Settings.</li>
       </ul>
@@ -99,9 +101,22 @@ const englishContent = `
         may include a free trial), and single poses can be unlocked with a
         one-time purchase. All purchases are processed by Apple through the App
         Store. Apple handles payment, billing and receipts under its own privacy
-        policy. The App reads your purchase status on the device to unlock
-        content. We do not receive your name, card or Apple ID details. You can
+        policy. We do not receive your name, card or Apple ID details. You can
         manage or cancel subscriptions in your Apple ID settings.
+      </p>
+      <p>
+        To check which purchases are active, restore them and unlock content,
+        the App uses RevenueCat, Inc., a subscription service provider that acts
+        on our behalf. When the App starts, the RevenueCat SDK creates a random,
+        anonymous app user ID and sends RevenueCat that ID together with your App
+        Store transaction and subscription history for this App, product and
+        price information, your device's locale and currency, basic device and
+        app information (such as OS and app version), and, as with any web
+        request, your IP address. RevenueCat uses this data to validate receipts,
+        prevent fraud and give us aggregated purchase reports. The anonymous ID
+        is not linked to your name, email or Apple sign-in, and it is not used
+        for advertising or tracking. See
+        <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer">RevenueCat's privacy policy</a>.
       </p>
 
       <h2>7. Data categories (App Store privacy label)</h2>
@@ -121,7 +136,7 @@ const englishContent = `
           <tr><td>Advertising data and product interaction (ads seen, taps, video views)</td><td>Yes, by Google AdMob on the free plan</td><td>Third-party advertising, analytics</td><td>Only if you allow tracking</td></tr>
           <tr><td>Coarse location (derived from IP address)</td><td>Yes, by Google AdMob on the free plan</td><td>Third-party advertising</td><td>Only if you allow tracking</td></tr>
           <tr><td>Diagnostics (crash logs, performance data)</td><td>Yes, by Google AdMob on the free plan</td><td>SDK diagnostics, advertising, analytics</td><td>No</td></tr>
-          <tr><td>Purchase history</td><td>No (handled by Apple)</td><td>-</td><td>No</td></tr>
+          <tr><td>Purchase history</td><td>Yes, by RevenueCat under an anonymous ID, not linked to your identity</td><td>App functionality, analytics</td><td>No</td></tr>
           <tr><td>Contact info, precise location, photos, analytics by us</td><td>No</td><td>-</td><td>No</td></tr>
         </tbody>
       </table>
@@ -131,13 +146,14 @@ const englishContent = `
       <ul>
         <li><strong>Google</strong> (AdMob advertising and consent form): <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a></li>
         <li><strong>Apple</strong> (App Store, StoreKit, Sign in with Apple, iCloud, notifications): <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">privacy policy</a></li>
+        <li><strong>RevenueCat, Inc.</strong> (purchase validation and subscription status, as our service provider): <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a></li>
       </ul>
       <p>
         We do not sell your personal data. We may disclose information if the
         law requires it.
       </p>
       <p>
-        <strong>International transfers.</strong> Google and Apple process data
+        <strong>International transfers.</strong> Google, Apple and RevenueCat process data
         on servers outside Türkiye and the European Economic Area, including in
         the United States. These transfers rely on the safeguards those
         providers offer, such as the EU standard contractual clauses and the
@@ -148,7 +164,10 @@ const englishContent = `
       <h2>9. Retention and deletion</h2>
       <p>
         We do not keep any of your data on our own systems. Data on your device
-        stays until you delete it or uninstall the App. The iCloud copy of your
+        stays until you delete it or uninstall the App. RevenueCat keeps the
+        purchase records tied to the anonymous ID for as long as we use its
+        service, or until we ask it to delete them; deleting the App does not
+        remove them, so email us if you want them deleted. The iCloud copy of your
         pose unlocks, where used, stays in your iCloud account until you remove the App's
         data from iCloud in iOS Settings. Data collected by Google for ads is
         kept under Google's own policies.
@@ -178,9 +197,10 @@ const englishContent = `
         request access, correction or deletion, to object to processing, to
         withdraw consent at any time (for example through the consent choices
         in the App or the Tracking permission in iOS Settings), and to complain
-        to your data protection authority. Because we hold no data about you on
-        our own systems, most requests can be met by deleting the App; for data
-        held by Google or Apple, use their own tools. You can also email us; we
+        to your data protection authority. We hold no data about you on our own
+        systems; on-device data is removed by deleting the App, and we can ask
+        RevenueCat to delete your anonymous purchase records. For data held by
+        Google or Apple, use their own tools. You can also email us; we
         answer within 30 days. Our legal bases are performance of the service you
         request (GDPR Art. 6(1)(b)); for ads, your consent where the law requires
         it (Art. 6(1)(a)), collected through Google's consent form or the Tracking
@@ -224,7 +244,7 @@ const turkishContent = `
 
       <h2>1. Özet</h2>
       <ul>
-        <li>Pozita için sunucu, kullanıcı hesabı veya kullanıcı veritabanı işletmiyoruz. Analitik araç kullanmıyoruz.</li>
+        <li>Pozita için kendi sunucumuzu veya kullanıcı hesabı sistemimizi işletmiyoruz ve analitik araç kullanmıyoruz. Satın alma kayıtları bizim adımıza RevenueCat'te rastgele, anonim bir kimlikle tutulur (bölüm 6).</li>
         <li>Kamera görüntüsü yalnızca cihazında analiz edilir. Yüz ölçümleri hiçbir yerde saklanmaz ve hiçbir yere gönderilmez.</li>
         <li>Uygulama fotoğraf arşivine fotoğraf ekleyebilir ama arşivini asla okumaz.</li>
         <li>Ücretsiz planda Google AdMob reklamları gösterilir; izin verirsen reklam kimliği kullanılabilir. Premium reklamları kaldırır.</li>
@@ -254,14 +274,16 @@ const turkishContent = `
         fotoğrafa küçük bir "Pozita" filigranı eklenir. Fotoğrafı kaydettiğinde
         Uygulama fotoğraf arşivin için yalnızca ekleme izni ister: yeni fotoğrafı
         ekleyebilir, ama diğer fotoğraflarını göremez, okuyamaz ve değiştiremez.
+        Kaydedilen fotoğraflar kameranın standart üst verilerini (tarih, cihaz
+        modeli ve pozlama ayarları gibi) korur; Uygulama konumunu eklemez.
         Fotoğraflar bize hiçbir zaman yüklenmez. Bir fotoğrafı paylaşırsan,
         yalnızca senin seçtiğin yere gider.
       </p>
 
       <h2>4. Cihazında saklanan veriler</h2>
       <ul>
-        <li><strong>Apple ile Giriş Yap:</strong> giriş yaparsan Uygulama yalnızca Apple'ın verdiği anonim kullanıcı kimliğini bu cihazdaki iOS Anahtar Zinciri'nde saklar. Uygulama Apple'dan adını veya e-posta adresini istemez. Hiçbir sunucuda hesap oluşturulmaz. Çıkış yapmak ya da iOS Ayarları'nda Apple Kimliğinin bu Uygulamayla kullanımını durdurmak bu kimliği siler.</li>
-        <li><strong>Tercihler:</strong> kamera yönü, zamanlayıcı, flaş ve ışık seçimleri, tanıtım ekranlarının durumu ve hatırlatıcı seçimleri gibi ayarlar, Uygulamanın yerel ayarlarında saklanır.</li>
+        <li><strong>Apple ile Giriş Yap (isteğe bağlı):</strong> atlayabilirsin. Giriş yaparsan Uygulama yalnızca Apple'ın verdiği anonim kullanıcı kimliğini bu cihazdaki iOS Anahtar Zinciri'nde saklar. Uygulama Apple'dan adını veya e-posta adresini istemez. Hiçbir sunucuda hesap oluşturulmaz. Çıkış yapmak ya da iOS Ayarları'nda Apple Kimliğinin bu Uygulamayla kullanımını durdurmak bu kimliği siler.</li>
+        <li><strong>Tercihler:</strong> kamera yönü, zamanlayıcı, flaş ve ışık seçimleri, rehber saydamlığı, otomatik çekim, tanıtımda seçtiğin hedef, favori pozların, tanıtım ekranlarının durumu ve hatırlatıcı seçimleri gibi ayarlar, Uygulamanın yerel ayarlarında saklanır.</li>
         <li><strong>Açılan pozlar:</strong> tek tek satın alarak açtığın pozların listesi. Cihazında ve Uygulama için iCloud eşitlemesi mevcutsa ve iCloud kullanıyorsan bu Uygulamaya ait iCloud anahtar-değer depolamasında tutulur; böylece açtığın pozlar yeniden yüklemede kaybolmayabilir ve diğer cihazlarına ulaşabilir. Bu kopya yalnızca poz numaraları ve satın alma sayaçlarını içerir; Apple tarafından kendi gizlilik politikasıyla yönetilir ve bizim erişimimiz yoktur.</li>
         <li><strong>Hatırlatıcılar:</strong> bildirimlere izin verirsen Uygulama cihazında yerel bildirimler planlayabilir: ücretsiz deneme bitmeden bir gün önce bir hatırlatma ve isteğe bağlı poz hatırlatıcıları (günde en fazla dört, gece hiç). Cihazında oluşturulur, sunucu kullanmaz ve bize veri göndermez. Uygulamadan veya iOS Ayarları'ndan kapatabilirsin.</li>
       </ul>
@@ -305,10 +327,24 @@ const turkishContent = `
         deneme içerebilir); tek tek pozlar da tek seferlik satın alımla
         açılabilir. Tüm satın alımlar App Store üzerinden Apple tarafından
         işlenir. Ödeme, faturalama ve makbuzlar Apple'ın kendi gizlilik
-        politikasına tabidir. Uygulama içeriği açmak için satın alma durumunu
-        cihazında okur. Adını, kart bilgilerini veya Apple Kimliği bilgilerini
-        almayız. Aboneliklerini Apple Kimliği ayarlarından yönetebilir veya iptal
-        edebilirsin.
+        politikasına tabidir. Adını, kart bilgilerini veya Apple Kimliği
+        bilgilerini almayız. Aboneliklerini Apple Kimliği ayarlarından
+        yönetebilir veya iptal edebilirsin.
+      </p>
+      <p>
+        Hangi satın alımların etkin olduğunu kontrol etmek, geri yüklemek ve
+        içeriği açmak için Uygulama, bizim adımıza çalışan abonelik hizmeti
+        sağlayıcısı RevenueCat, Inc.'i kullanır. Uygulama açıldığında RevenueCat
+        SDK'sı rastgele, anonim bir uygulama kullanıcı kimliği oluşturur ve bu
+        kimlikle birlikte bu Uygulamaya ait App Store işlem ve abonelik geçmişini,
+        ürün ve fiyat bilgilerini, cihazının dil ve para birimi ayarını, temel
+        cihaz ve uygulama bilgilerini (işletim sistemi ve uygulama sürümü gibi)
+        ve her web isteğinde olduğu gibi IP adresini RevenueCat'e gönderir.
+        RevenueCat bu verileri makbuz doğrulama, sahtekârlığı önleme ve bize
+        toplu satın alma raporları sunmak için kullanır. Anonim kimlik adınla,
+        e-postanla veya Apple ile girişinle ilişkilendirilmez; reklam veya
+        izleme için kullanılmaz. Bkz.
+        <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer">RevenueCat gizlilik politikası</a>.
       </p>
 
       <h2>7. Veri kategorileri (App Store gizlilik etiketi)</h2>
@@ -328,7 +364,7 @@ const turkishContent = `
           <tr><td>Reklam verileri ve ürün etkileşimi (görülen reklamlar, dokunmalar, video izlemeleri)</td><td>Evet, ücretsiz planda Google AdMob tarafından</td><td>Üçüncü taraf reklam, analitik</td><td>Yalnızca izlemeye izin verirsen</td></tr>
           <tr><td>Yaklaşık konum (IP adresinden çıkarılan)</td><td>Evet, ücretsiz planda Google AdMob tarafından</td><td>Üçüncü taraf reklam</td><td>Yalnızca izlemeye izin verirsen</td></tr>
           <tr><td>Tanılama (çökme kayıtları, performans verileri)</td><td>Evet, ücretsiz planda Google AdMob tarafından</td><td>SDK tanılama, reklam, analitik</td><td>Hayır</td></tr>
-          <tr><td>Satın alma geçmişi</td><td>Hayır (Apple yönetir)</td><td>-</td><td>Hayır</td></tr>
+          <tr><td>Satın alma geçmişi</td><td>Evet, RevenueCat tarafından anonim kimlikle, kimliğinle ilişkilendirilmeden</td><td>Uygulama işlevi, analitik</td><td>Hayır</td></tr>
           <tr><td>İletişim bilgileri, kesin konum, fotoğraflar, bizim analitiğimiz</td><td>Hayır</td><td>-</td><td>Hayır</td></tr>
         </tbody>
       </table>
@@ -338,13 +374,14 @@ const turkishContent = `
       <ul>
         <li><strong>Google</strong> (AdMob reklamları ve onay formu): <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">gizlilik politikası</a></li>
         <li><strong>Apple</strong> (App Store, StoreKit, Apple ile Giriş Yap, iCloud, bildirimler): <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">gizlilik politikası</a></li>
+        <li><strong>RevenueCat, Inc.</strong> (hizmet sağlayıcımız olarak satın alma doğrulama ve abonelik durumu): <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer">gizlilik politikası</a></li>
       </ul>
       <p>
         Kişisel verilerini satmayız. Yasanın gerektirdiği durumlarda bilgi
         paylaşabiliriz.
       </p>
       <p>
-        <strong>Yurt dışına aktarım.</strong> Google ve Apple verileri, Amerika
+        <strong>Yurt dışına aktarım.</strong> Google, Apple ve RevenueCat verileri, Amerika
         Birleşik Devletleri dahil Türkiye ve Avrupa Ekonomik Alanı dışındaki
         sunucularda işler. Bu aktarımlar, söz konusu sağlayıcıların sunduğu
         güvencelere (AB standart sözleşme maddeleri ve AB-ABD Veri Gizliliği
@@ -355,7 +392,10 @@ const turkishContent = `
       <h2>9. Saklama ve silme</h2>
       <p>
         Verilerinden hiçbirini kendi sistemlerimizde tutmayız. Cihazındaki veriler
-        sen silene ya da Uygulamayı kaldırana kadar kalır. Açılan pozların varsa iCloud
+        sen silene ya da Uygulamayı kaldırana kadar kalır. RevenueCat, anonim
+        kimliğe bağlı satın alma kayıtlarını hizmetini kullandığımız sürece veya
+        silinmesini isteyene kadar saklar; Uygulamayı silmek bu kayıtları
+        kaldırmaz, silinmesini istersen bize e-posta gönder. Açılan pozların varsa iCloud
         kopyası, iOS Ayarları'ndan Uygulamanın iCloud verilerini silene kadar
         iCloud hesabında kalır. Google'ın reklam için topladığı veriler Google'ın
         kendi politikalarına göre saklanır.
@@ -407,9 +447,10 @@ const turkishContent = `
         göre en geç 30 gün içinde ücretsiz yanıtlanır; işlem ayrıca bir maliyet
         gerektirirse Kurulun belirlediği tarife uygulanabilir. Yanıttan memnun
         kalmazsan Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsin.
-        Kendi sistemlerimizde hakkında veri tutmadığımız için çoğu istek
-        Uygulamayı silerek karşılanır; Google veya Apple'daki veriler için onların
-        kendi araçlarını kullan.
+        Kendi sistemlerimizde hakkında veri tutmayız; cihazındaki veriler
+        Uygulamayı silince kaldırılır, anonim satın alma kayıtlarının silinmesini
+        de RevenueCat'ten isteyebiliriz. Google veya Apple'daki veriler için
+        onların kendi araçlarını kullan.
       </p>
       <p>
         AB/BK'da yaşıyorsan GDPR kapsamında erişim, düzeltme, silme, kısıtlama,
