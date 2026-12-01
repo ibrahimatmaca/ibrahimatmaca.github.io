@@ -187,6 +187,12 @@ const pages = [
     description: 'Privacy policy for Pozita: Pose Guide Camera. On-device camera guidance, Google AdMob ads and consent, and your rights. English and Turkish.',
     url: `${SITE}/pozita-privacy`,
   },
+  {
+    file: 'pozita-terms.html',
+    title: 'Pozita Terms of Use | İbrahim Atmaca',
+    description: 'Terms of use for Pozita: Pose Guide Camera, including subscriptions, free trial and single pose purchases. English and Turkish.',
+    url: `${SITE}/pozita-terms`,
+  },
 ];
 
 function seoHead(page) {
