@@ -12,6 +12,7 @@ const GeneralPrivacy = lazy(() => import('./components/privacy/GeneralPrivacy'))
 const WadaClosetPrivacy = lazy(() => import('./components/privacy/WadaClosetPrivacy'));
 const WadaClosetTerms = lazy(() => import('./components/privacy/WadaClosetTerms'));
 const PozitaPrivacy = lazy(() => import('./components/privacy/PozitaPrivacy'));
+const PozitaTerms = lazy(() => import('./components/privacy/PozitaTerms'));
 
 const isHome = (pathname: string) => pathname === '/' || pathname === '/tr';
 
@@ -53,6 +54,7 @@ export const App: React.FC = () => {
         <Route path="/wada-closet-privacy" element={<WadaClosetPrivacy />} />
         <Route path="/wada-closet-terms" element={<WadaClosetTerms />} />
         <Route path="/pozita-privacy" element={<PozitaPrivacy />} />
+        <Route path="/pozita-terms" element={<PozitaTerms />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>
