@@ -81,8 +81,7 @@ const englishContent = `
         the same garment is not processed twice: the enhanced garment image (deleted
         automatically after about 90 days) and the text result of the garment
         separation (categories, colors and positions, without any image or
-        identifier), which has no fixed expiry and is removed when we clear our
-        cache. Both are stored on Cloudflare under names made from image hashes and
+        identifier), also deleted automatically after about 90 days. Both are stored on Cloudflare under names made from image hashes and
         are not linked to your name, email or Apple ID. When OpenAI's model is used,
         the generated image is first placed in Cloudflare AI Gateway storage, where
         its download link is valid for about 24 hours.
@@ -252,8 +251,7 @@ const englishContent = `
       <p>
         On-device data stays until you delete it or uninstall the App. Server-side
         data is limited to what section 4 describes (from about one hour up to about
-        400 days, depending on the record; the text result of garment separation has
-        no fixed expiry). RevenueCat keeps purchase records as
+        400 days, depending on the record). RevenueCat keeps purchase records as
         long as needed for subscription management and legal obligations. You can
         ask us to delete server data related to you by email; since it is keyed to
         hashes and random identifiers, please include the approximate date of use
@@ -411,8 +409,8 @@ const turkishContent = `
         fotoğraf kırpımlarını veya kesiti saklamaz. Aynı parçanın iki kez işlenmemesi
         için yalnızca sonuçları saklar: iyileştirilmiş parça görseli (yaklaşık 90 gün
         sonra otomatik silinir) ve parça ayırmanın metin sonucu (kategoriler, renkler
-        ve konumlar; görsel veya kimlik içermez); bu sonucun sabit bir silinme süresi
-        yoktur, önbelleğimizi temizlediğimizde silinir. İkisi de Cloudflare'de görsel
+        ve konumlar; görsel veya kimlik içermez; bu da yaklaşık 90 gün sonra otomatik
+        silinir). İkisi de Cloudflare'de görsel
         özetlerinden oluşan adlarla saklanır ve adınız, e-postanız veya Apple
         Kimliğinizle ilişkilendirilmez. OpenAI modeli kullanıldığında üretilen görsel
         önce Cloudflare AI Gateway depolamasına konur; indirme bağlantısı yaklaşık
@@ -590,8 +588,7 @@ const turkishContent = `
       <p>
         Cihazdaki veriler siz silene veya Uygulamayı kaldırana kadar kalır. Sunucu
         tarafındaki veriler 4. bölümde anlatılanlarla sınırlıdır (kayda göre yaklaşık
-        bir saatten yaklaşık 400 güne kadar; parça ayırmanın metin sonucunun sabit bir
-        silinme süresi yoktur). RevenueCat, satın alma kayıtlarını
+        bir saatten yaklaşık 400 güne kadar). RevenueCat, satın alma kayıtlarını
         abonelik yönetimi ve yasal yükümlülükler için gerektiği sürece tutar. Size
         ait sunucu verilerinin silinmesini e-posta ile isteyebilirsiniz; veriler özet
         ve rastgele kimliklerle anahtarlandığı için bulabilmemiz adına yaklaşık
