@@ -23,7 +23,7 @@ const englishContent = `
       <ul>
         <li>Signing in with Apple creates an account on our server. It holds your name, email and closet details as text, never your photos. You can delete it in the App.</li>
         <li>We do not sell your data and we do not use your photos to train AI models.</li>
-        <li>Photos are first analyzed on your device. After you accept the AI notice in the App, a photo or garment crop is sent to our server and processed by AI models from Google, OpenAI, Black Forest Labs and Meta, run through Cloudflare. Our server does not keep your original photo.</li>
+        <li>Photos are first analyzed on your device. After you accept the AI notice in the App, a photo or garment crop is sent to our server and processed by AI models from Google, OpenAI, Black Forest Labs, Meta and Microsoft, run through Cloudflare. Our server does not keep your original photo.</li>
         <li>Subscriptions are processed by Apple and managed through RevenueCat. We never see your payment details.</li>
         <li>We collect anonymous usage statistics with TelemetryDeck to improve the App. They are not linked to your identity and are not used for tracking or advertising.</li>
         <li>The free plan shows ads from Google AdMob, which may use an advertising identifier only if you allow tracking.</li>
@@ -34,7 +34,7 @@ const englishContent = `
       <p>The following is saved locally by the App. It is not sent to us, except for the account data listed in section 2A:</p>
       <ul>
         <li><strong>Closet items:</strong> the photos, cut-outs and enhanced images of your clothes, their detected colors, matched Wada color, category and the date added.</li>
-        <li><strong>Style profile:</strong> favorite colors, skin tone and undertone, if you choose to enter them. They are used to rank outfit suggestions. Skin tone and undertone are never sent to our server or to AI providers. Favorite colors are saved to your account if you sign in.</li>
+        <li><strong>Style profile:</strong> favorite colors, style preference, persona, goal, skin tone, undertone, hair color and eye color, if you choose to enter them. They are used to personalize outfit suggestions. Skin tone, undertone, hair color and eye color are never sent to our server or to AI providers. Favorite colors, style preference, persona and goal are saved to your account if you sign in.</li>
         <li><strong>Sign-in details:</strong> if you use Sign in with Apple, the name and email address Apple shares with the App are kept on your device to show your profile and are saved to your account (section 2A). Guest sessions from earlier versions of the App have no account.</li>
         <li><strong>Planner data:</strong> saved outfits, the outfits you plan or log for each day, wear statistics, and trip and packing lists. A small snapshot (today's plan and images) is shared with the App's widget through an App Group on your device.</li>
         <li><strong>Preferences and counters:</strong> appearance mode, onboarding progress, whether you accepted the AI notice, weather setting, daily upload and enhancement counters, and counters that limit how often full-screen ads appear.</li>
@@ -75,8 +75,7 @@ const englishContent = `
         This deletes the account and its data from our live database and asks Apple
         to revoke the App's access. Copies may remain in database recovery history
         for up to 30 days. We also delete the account if Apple tells us you revoked
-        the App's access or deleted your Apple Account. If you can no longer use the
-        App, or you were signed out before deleting, email us and we will delete it.
+        the App's access or deleted your Apple Account. If your session has expired, the App asks you to sign in with Apple again before it deletes the account. If you signed out, you can sign in again and delete it. If you can no longer use the App, email us and we will delete it.
       </p>
 
       <h2>3. Camera and photo library</h2>
@@ -92,14 +91,13 @@ const englishContent = `
       <p>
         Before any photo leaves your device, the App shows an "AI enhancement"
         notice explaining that your photo is sent to our server and processed by
-        Google's and OpenAI's models. In the quick-start step, choosing or taking a
-        photo after this notice counts as accepting it. Until you accept, photos
+        Google's and OpenAI's models. You accept it by turning on "Allow AI enhancement" in the quick-start step, or by confirming the notice when the App shows it later. Until you accept, photos
         are processed only on your device. After you accept, the App uses our
         server, which runs on Cloudflare, for two purposes:
       </p>
       <ul>
         <li><strong>Separating garments:</strong> a reduced photo of the person or outfit you photographed (at most 768 px) is sent so that Google's Gemini model can identify the pieces you are wearing, their category, color family and position.</li>
-        <li><strong>Product images:</strong> for each saved garment, a crop of that garment (at most 1024 px) and its cut-out are sent so that an image model can draw a clean product-style picture. OpenAI's image model is used; if it fails, Google's image model or the Black Forest Labs FLUX model is used instead. A small crop may also be sent to Meta's Llama vision model only to detect colors. Enhancements run automatically for saved pieces within your monthly allowance.</li>
+        <li><strong>Product images:</strong> for each saved garment, a crop of that garment (at most 1024 px) and its cut-out are sent so that an image model can draw a clean product-style picture. OpenAI's image model is used; if it fails, Google's image model is tried. Requests that do not go to OpenAI's model (for example from older versions of the App) use the Black Forest Labs FLUX model; in that case a Microsoft ResNet-50 classifier may check that the cut-out shows a garment, and a small crop may be sent to Meta's Llama vision model only to detect colors. Enhancements run automatically for saved pieces within your monthly allowance.</li>
       </ul>
       <p>Together with the images, the App sends:</p>
       <ul>
@@ -147,8 +145,7 @@ const englishContent = `
         containing documents or other sensitive content.</strong> You are
         responsible for having the right to use the photos you upload. If you do not
         want photos to leave your device, do not accept the AI notice; you can then
-        still add clothes, but only on-device cut-outs are used. To withdraw your
-        acceptance later, delete your account in the App or contact us.
+        still add clothes, but only on-device cut-outs are used. To withdraw your acceptance later, turn off "Allow AI enhancement" under Profile &gt; Data in the App. This takes effect immediately: no further photos are sent, and enhancements still waiting stay on your device unless you allow them again.
       </p>
 
       <h2>5. Weather and location</h2>
@@ -225,9 +222,7 @@ const englishContent = `
         the EU). Examples: the App was opened, which setup step you reached
         (onboarding pages, sign-in, style profile steps, first item), whether
         Sign in with Apple succeeded or was cancelled, the subscription screen was
-        shown (and from which feature), and whether a purchase was started,
-        completed, cancelled or failed. Only the name of a step is sent, never what
-        you enter in it. Each signal also includes technical context such as app version,
+        shown (and from which feature), whether a purchase was started, completed, cancelled, failed or restored (and which plan), whether you turned AI enhancement on or off, whether you used the camera or photo library, whether that permission was denied, and when loading, analyzing, enhancing or saving a photo fails or gives a poor result. Signals carry only fixed names, error codes and counts (for example how many pieces were added or how many imported photos could not be used), never your photos or any text you type. Each signal also includes technical context such as app version,
         operating system version, device model, language and region.
       </p>
       <p>
@@ -250,7 +245,7 @@ const englishContent = `
           <tr><td>Photos (photo, garment crops, cut-outs)</td><td>After you accept the AI notice; originals not stored</td><td>App functionality</td><td>No</td><td>No</td></tr>
           <tr><td>Device ID (App Attest key identifier)</td><td>When AI or account features are used</td><td>App functionality, abuse prevention</td><td>Yes</td><td>No</td></tr>
           <tr><td>Purchase history and user ID</td><td>Yes, through Apple and RevenueCat</td><td>App functionality (Premium)</td><td>Yes, to your account</td><td>No</td></tr>
-          <tr><td>Product interaction (usage signals)</td><td>Yes, anonymous, through TelemetryDeck</td><td>Analytics</td><td>No</td><td>No</td></tr>
+          <tr><td>Product interaction and diagnostics (usage and error signals)</td><td>Yes, anonymous, through TelemetryDeck</td><td>Analytics</td><td>No</td><td>No</td></tr>
           <tr><td>Advertising data (ad identifier, ad interactions)</td><td>By Google AdMob on the free plan</td><td>Third-party advertising</td><td>No</td><td>Yes, only if you allow tracking</td></tr>
           <tr><td>Approximate location</td><td>Sent to Apple WeatherKit only if you enable weather; not stored on our servers</td><td>App functionality</td><td>No</td><td>No</td></tr>
           <tr><td>Contact info (name, email)</td><td>Yes, if you sign in with Apple</td><td>App functionality (account)</td><td>Yes</td><td>No</td></tr>
@@ -266,7 +261,7 @@ const englishContent = `
         <li><strong>Cloudflare</strong> (our server, account database, Workers AI, AI Gateway, storage): <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">privacy policy</a></li>
         <li><strong>Google</strong> (Gemini and image models through Cloudflare; AdMob advertising and consent form): <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a></li>
         <li><strong>OpenAI</strong> (image model through Cloudflare): <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener noreferrer">privacy policy</a></li>
-        <li><strong>Black Forest Labs</strong> (FLUX) and <strong>Meta</strong> (Llama), open models run by Cloudflare; they do not receive your data directly.</li>
+        <li><strong>Black Forest Labs</strong> (FLUX), <strong>Meta</strong> (Llama) and <strong>Microsoft</strong> (ResNet-50), open models run by Cloudflare; these companies do not receive your data directly.</li>
         <li><strong>RevenueCat</strong> (subscription management): <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener noreferrer">privacy policy</a></li>
         <li><strong>TelemetryDeck</strong> (anonymous usage statistics, EU): <a href="https://telemetrydeck.com/privacy/" target="_blank" rel="noopener noreferrer">privacy policy</a></li>
         <li><strong>sanzo-wada.dmbk.io</strong> (public color list)</li>
@@ -387,7 +382,7 @@ const turkishContent = `
       <ul>
         <li>Apple ile giriş, sunucumuzda bir hesap oluşturur. Hesapta adınız, e-postanız ve metin olarak gardırop bilgileriniz tutulur; fotoğraflarınız tutulmaz. Hesabı Uygulamadan silebilirsiniz.</li>
         <li>Verilerinizi satmayız ve fotoğraflarınızı yapay zekâ modeli eğitmek için kullanmayız.</li>
-        <li>Fotoğraflar önce cihazınızda analiz edilir. Uygulamadaki yapay zekâ bildirimini kabul ettikten sonra bir fotoğraf veya kıyafet kırpımı sunucumuza gönderilir ve Cloudflare üzerinden çalıştırılan Google, OpenAI, Black Forest Labs ve Meta modelleriyle işlenir. Sunucumuz orijinal fotoğrafınızı saklamaz.</li>
+        <li>Fotoğraflar önce cihazınızda analiz edilir. Uygulamadaki yapay zekâ bildirimini kabul ettikten sonra bir fotoğraf veya kıyafet kırpımı sunucumuza gönderilir ve Cloudflare üzerinden çalıştırılan Google, OpenAI, Black Forest Labs, Meta ve Microsoft modelleriyle işlenir. Sunucumuz orijinal fotoğrafınızı saklamaz.</li>
         <li>Abonelikler Apple tarafından işlenir ve RevenueCat ile yönetilir. Ödeme bilgilerinizi görmeyiz.</li>
         <li>Uygulamayı geliştirmek için TelemetryDeck ile anonim kullanım istatistikleri toplarız. Bunlar kimliğinize bağlanmaz, izleme veya reklam için kullanılmaz.</li>
         <li>Ücretsiz plan, yalnızca izlemeye izin verirseniz reklam kimliği kullanabilen Google AdMob reklamları gösterir.</li>
@@ -398,7 +393,7 @@ const turkishContent = `
       <p>Aşağıdakiler Uygulama tarafından yerel olarak saklanır. 2A bölümünde sayılan hesap verileri dışında bize iletilmez:</p>
       <ul>
         <li><strong>Gardırop parçaları:</strong> kıyafetlerinizin fotoğrafları, kesitleri ve iyileştirilmiş görselleri, bulunan renkler, eşleşen Wada rengi, kategori ve eklenme tarihi.</li>
-        <li><strong>Stil profili:</strong> girmeyi seçerseniz sevdiğiniz renkler, ten tonu ve alt ton. Kombin önerilerini sıralamak için kullanılır. Ten tonu ve alt ton sunucumuza veya yapay zekâ sağlayıcılarına hiç gönderilmez. Giriş yaparsanız sevdiğiniz renkler hesabınıza kaydedilir.</li>
+        <li><strong>Stil profili:</strong> girmeyi seçerseniz sevdiğiniz renkler, stil tercihi, persona, hedef, ten tonu, alt ton, saç rengi ve göz rengi. Kombin önerilerini kişiselleştirmek için kullanılır. Ten tonu, alt ton, saç ve göz rengi sunucumuza veya yapay zekâ sağlayıcılarına hiç gönderilmez. Giriş yaparsanız sevdiğiniz renkler, stil tercihi, persona ve hedef hesabınıza kaydedilir.</li>
         <li><strong>Giriş bilgileri:</strong> Apple ile giriş yaparsanız Apple'ın Uygulamayla paylaştığı ad ve e-posta, profilinizi göstermek için cihazınızda tutulur ve hesabınıza kaydedilir (2A bölümü). Uygulamanın eski sürümlerinden kalan misafir oturumlarının hesabı yoktur.</li>
         <li><strong>Planlayıcı verileri:</strong> kayıtlı kombinler, günlere planladığınız veya kaydettiğiniz kombinler, giyim istatistikleri ile seyahat ve bavul listeleri. Bugünün planı ve görselleri içeren küçük bir özet, cihazınızdaki bir App Group üzerinden widget ile paylaşılır.</li>
         <li><strong>Tercihler ve sayaçlar:</strong> görünüm modu, karşılama ilerlemesi, yapay zekâ bildirimini kabul edip etmediğiniz, hava durumu ayarı, günlük yükleme ve iyileştirme sayaçları ile tam ekran reklam sıklığını sınırlayan sayaçlar.</li>
@@ -440,9 +435,7 @@ const turkishContent = `
         Hesap ve verileri canlı veritabanımızdan silinir ve Apple'dan Uygulamanın
         erişimini iptal etmesi istenir. Veritabanı kurtarma geçmişinde kopyalar 30
         güne kadar kalabilir. Apple, erişimi kaldırdığınızı veya Apple Hesabınızı
-        sildiğinizi bildirirse de hesabı sileriz. Uygulamayı artık
-        kullanamıyorsanız veya silmeden önce oturumunuz kapandıysa bize e-posta
-        gönderin, hesabı silelim.
+        sildiğinizi bildirirse de hesabı sileriz. Oturumunuzun süresi dolmuşsa Uygulama, hesabı silmeden önce Apple ile yeniden giriş yapmanızı ister. Çıkış yaptıysanız yeniden giriş yapıp hesabı silebilirsiniz. Uygulamayı artık kullanamıyorsanız bize e-posta gönderin, hesabı silelim.
       </p>
 
       <h2>3. Kamera ve fotoğraf arşivi</h2>
@@ -458,15 +451,13 @@ const turkishContent = `
       <p>
         Herhangi bir fotoğraf cihazınızdan çıkmadan önce Uygulama, fotoğrafınızın
         sunucumuza gönderileceğini ve Google ile OpenAI modelleriyle işleneceğini
-        açıklayan bir "Yapay zekâ ile iyileştirme" bildirimi gösterir. Hızlı başlangıç
-        adımında bu bildirimden sonra fotoğraf seçmeniz veya çekmeniz bildirimi kabul
-        etmeniz sayılır. Kabul edene kadar fotoğraflar yalnızca cihazınızda işlenir.
+        açıklayan bir "AI ile iyileştirme" bildirimi gösterir. Bildirimi, hızlı başlangıç adımında "Yapay zekâ ile iyileştirmeye izin ver" anahtarını açarak veya Uygulama bildirimi daha sonra gösterdiğinde onaylayarak kabul edersiniz. Kabul edene kadar fotoğraflar yalnızca cihazınızda işlenir.
         Kabul ettikten sonra Uygulama, Cloudflare üzerinde çalışan sunucumuzu iki
         amaçla kullanır:
       </p>
       <ul>
         <li><strong>Parçaları ayırma:</strong> fotoğrafladığınız kişinin veya kombinin küçültülmüş fotoğrafı (en çok 768 px), Google'ın Gemini modelinin üzerinizdeki parçaları, kategorilerini, renk ailelerini ve konumlarını belirlemesi için gönderilir.</li>
-        <li><strong>Ürün görselleri:</strong> kaydedilen her parça için o parçanın kırpımı (en çok 1024 px) ve kesiti, bir görsel modelinin temiz bir ürün görseli çizmesi için gönderilir. OpenAI'nin görsel modeli kullanılır; başarısız olursa yerine Google'ın görsel modeli veya Black Forest Labs FLUX modeli kullanılır. Yalnızca renk tespiti için küçük bir kırpım Meta'nın Llama görsel modeline de gönderilebilir. İyileştirmeler, aylık hakkınız içinde kaydedilen parçalar için otomatik çalışır.</li>
+        <li><strong>Ürün görselleri:</strong> kaydedilen her parça için o parçanın kırpımı (en çok 1024 px) ve kesiti, bir görsel modelinin temiz bir ürün görseli çizmesi için gönderilir. OpenAI'nin görsel modeli kullanılır; başarısız olursa Google'ın görsel modeli denenir. OpenAI modeline gitmeyen istekler (örneğin Uygulamanın eski sürümlerinden gelenler) Black Forest Labs FLUX modelini kullanır; bu durumda bir Microsoft ResNet-50 sınıflandırıcısı kesitin bir kıyafet gösterip göstermediğini denetleyebilir ve yalnızca renk tespiti için küçük bir kırpım Meta'nın Llama görsel modeline gönderilebilir. İyileştirmeler, aylık hakkınız içinde kaydedilen parçalar için otomatik çalışır.</li>
       </ul>
       <p>Görsellerle birlikte Uygulama şunları gönderir:</p>
       <ul>
@@ -517,8 +508,7 @@ const turkishContent = `
         kullanmayın.</strong> Yüklediğiniz fotoğrafları kullanma hakkına sahip
         olmaktan siz sorumlusunuz. Fotoğraflarınızın cihazınızdan çıkmasını
         istemiyorsanız yapay zekâ bildirimini kabul etmeyin; kıyafet eklemeye
-        devam edebilirsiniz, ancak yalnızca cihazdaki kesitler kullanılır. Kabulünüzü
-        daha sonra geri almak için Uygulamada hesabınızı silin veya bize yazın.
+        devam edebilirsiniz, ancak yalnızca cihazdaki kesitler kullanılır. Kabulünüzü daha sonra geri almak için Uygulamada Profil &gt; Veri yönetimi altındaki "Yapay zekâ ile iyileştirmeye izin ver" anahtarını kapatın. Bu hemen geçerli olur: yeni fotoğraf gönderilmez ve bekleyen iyileştirmeler, yeniden izin vermedikçe cihazınızda kalır.
       </p>
 
       <h2>5. Hava durumu ve konum</h2>
@@ -599,9 +589,7 @@ const turkishContent = `
         hangi kurulum adımına ulaştığınız (karşılama sayfaları, giriş, stil profili
         adımları, ilk parça), Apple ile girişin başarılı olup olmadığı veya iptal
         edildiği, abonelik ekranının gösterilmesi (ve hangi özellikten açıldığı),
-        bir satın almanın başlatılıp tamamlanması, iptal edilmesi veya başarısız
-        olması. Yalnızca adımın adı gönderilir, adımda girdiğiniz bilgiler asla
-        gönderilmez. Her sinyal
+        bir satın almanın başlatılması, tamamlanması, iptal edilmesi, başarısız olması veya geri yüklenmesi (ve hangi plan), yapay zekâ ile iyileştirmeyi açıp kapatmanız, kamera mı fotoğraf arşivi mi kullandığınız, bu iznin reddedilip reddedilmediği ve bir fotoğrafın yüklenmesi, analizi, iyileştirilmesi veya kaydedilmesi başarısız olduğunda ya da kötü sonuç verdiğinde oluşan durum. Sinyaller yalnızca sabit adlar, hata kodları ve sayılar (örneğin kaç parça eklendiği veya içe aktarılan kaç fotoğrafın kullanılamadığı) taşır; fotoğraflarınız veya yazdığınız metinler asla gönderilmez. Her sinyal
         ayrıca uygulama sürümü, işletim sistemi sürümü, cihaz modeli, dil ve bölge
         gibi teknik bağlam içerir.
       </p>
@@ -626,7 +614,7 @@ const turkishContent = `
           <tr><td>Fotoğraflar (fotoğraf, parça kırpımları, kesitler)</td><td>Yapay zekâ bildirimini kabul ettikten sonra; orijinaller saklanmaz</td><td>Uygulama işlevselliği</td><td>Hayır</td><td>Hayır</td></tr>
           <tr><td>Cihaz kimliği (App Attest anahtar kimliği)</td><td>Yapay zekâ veya hesap özellikleri kullanıldığında</td><td>Uygulama işlevselliği, kötüye kullanımı önleme</td><td>Evet</td><td>Hayır</td></tr>
           <tr><td>Satın alma geçmişi ve kullanıcı kimliği</td><td>Evet, Apple ve RevenueCat üzerinden</td><td>Uygulama işlevselliği (Premium)</td><td>Evet, hesabınıza</td><td>Hayır</td></tr>
-          <tr><td>Ürün etkileşimi (kullanım sinyalleri)</td><td>Evet, anonim, TelemetryDeck üzerinden</td><td>Analiz</td><td>Hayır</td><td>Hayır</td></tr>
+          <tr><td>Ürün etkileşimi ve tanılama (kullanım ve hata sinyalleri)</td><td>Evet, anonim, TelemetryDeck üzerinden</td><td>Analiz</td><td>Hayır</td><td>Hayır</td></tr>
           <tr><td>Reklam verisi (reklam kimliği, reklam etkileşimleri)</td><td>Ücretsiz planda Google AdMob tarafından</td><td>Üçüncü taraf reklamcılık</td><td>Hayır</td><td>Evet, yalnızca izlemeye izin verirseniz</td></tr>
           <tr><td>Yaklaşık konum</td><td>Yalnızca hava durumunu açarsanız Apple WeatherKit'e gönderilir; sunucularımızda saklanmaz</td><td>Uygulama işlevselliği</td><td>Hayır</td><td>Hayır</td></tr>
           <tr><td>İletişim bilgisi (ad, e-posta)</td><td>Evet, Apple ile giriş yaparsanız</td><td>Uygulama işlevselliği (hesap)</td><td>Evet</td><td>Hayır</td></tr>
@@ -642,7 +630,7 @@ const turkishContent = `
         <li><strong>Cloudflare</strong> (sunucumuz, hesap veritabanı, Workers AI, AI Gateway, depolama): <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">gizlilik politikası</a></li>
         <li><strong>Google</strong> (Cloudflare üzerinden Gemini ve görsel modelleri; AdMob reklamları ve onay formu): <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">gizlilik politikası</a></li>
         <li><strong>OpenAI</strong> (Cloudflare üzerinden görsel modeli): <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener noreferrer">gizlilik politikası</a></li>
-        <li><strong>Black Forest Labs</strong> (FLUX) ve <strong>Meta</strong> (Llama): Cloudflare tarafından çalıştırılan açık modeller; verilerinizi doğrudan almazlar.</li>
+        <li><strong>Black Forest Labs</strong> (FLUX), <strong>Meta</strong> (Llama) ve <strong>Microsoft</strong> (ResNet-50): Cloudflare tarafından çalıştırılan açık modeller; bu şirketler verilerinizi doğrudan almaz.</li>
         <li><strong>RevenueCat</strong> (abonelik yönetimi): <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener noreferrer">gizlilik politikası</a></li>
         <li><strong>TelemetryDeck</strong> (anonim kullanım istatistikleri, AB): <a href="https://telemetrydeck.com/privacy/" target="_blank" rel="noopener noreferrer">gizlilik politikası</a></li>
         <li><strong>sanzo-wada.dmbk.io</strong> (herkese açık renk listesi)</li>
