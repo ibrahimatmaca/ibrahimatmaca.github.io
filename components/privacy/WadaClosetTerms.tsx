@@ -57,9 +57,11 @@ const englishContent = `
       <h2>4. Your content</h2>
       <p>
         You keep ownership of the photos and other content you add. The App stores
-        them on your device. You grant us a limited license to process an image
-        only when you use "Enhance image", solely to deliver that feature to you
-        (see the Privacy Policy). You are responsible for your content and promise
+        them on your device. After you accept the AI notice in the App, you grant us
+        a limited license to process your photos and garment images, solely to
+        separate garments and create enhanced images for you. This runs
+        automatically for pieces you save, within your quota (see the Privacy
+        Policy). You are responsible for your content and promise
         that you have the rights to it and that it does not infringe others'
         rights or break the law. Do not submit images of other people, faces,
         documents, or unlawful, explicit or harmful material to the enhancement
@@ -233,9 +235,11 @@ const turkishContent = `
       <h2>4. İçeriğiniz</h2>
       <p>
         Eklediğiniz fotoğrafların ve diğer içeriklerin sahibi sizsiniz. Uygulama bunları
-        cihazınızda saklar. Yalnızca "Görseli iyileştir"i kullandığınızda, sadece bu
-        özelliği size sunmak amacıyla, bir görseli işlemek için bize sınırlı bir
-        lisans verirsiniz (bkz. Gizlilik Politikası). İçeriğinizden siz sorumlusunuz;
+        cihazınızda saklar. Uygulamadaki yapay zekâ bildirimini kabul ettikten sonra,
+        yalnızca parçaları ayırmak ve size iyileştirilmiş görseller oluşturmak
+        amacıyla, fotoğraflarınızı ve parça görsellerinizi işlemek için bize sınırlı
+        bir lisans verirsiniz. Bu işlem, kaydettiğiniz parçalar için hakkınız
+        dahilinde otomatik çalışır (bkz. Gizlilik Politikası). İçeriğinizden siz sorumlusunuz;
         içerik üzerinde hakkınız olduğunu, başkalarının haklarını ihlal etmediğini ve
         yasalara aykırı olmadığını taahhüt edersiniz. İyileştirme özelliğine başka
         kişilerin görsellerini, yüz, belge veya hukuka aykırı, müstehcen ya da zararlı
