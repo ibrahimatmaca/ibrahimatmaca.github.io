@@ -2,7 +2,7 @@ import React from 'react';
 import KidTalesLegalLayout from './KidTalesLegalLayout';
 
 const englishContent = `
-      <p><strong>Last Updated:</strong> December 5, 2026<br />
+      <p><strong>Last Updated:</strong> December 7, 2026<br />
       <strong>Developer and data controller:</strong> İbrahim Atmaca (individual developer, Türkiye)<br />
       <strong>Contact:</strong> <a href="mailto:ibrahim.atmaca61@hotmail.com">ibrahim.atmaca61@hotmail.com</a></p>
 
@@ -10,16 +10,18 @@ const englishContent = `
         Wada Closet ("the App", "we", "our") is a digital wardrobe app that matches
         your clothes to the color combinations of Sanzo Wada. This policy explains
         what data the App processes, why, who receives it and what choices you
-        have. The short version: your closet stays on your device. Data leaves
-        your device only for the services listed in this policy: AI photo
-        processing after you accept the in-app notice (section 4), purchases
-        (section 8), anonymous usage statistics (section 9) and, on the free plan,
-        ads (section 6). Premium removes ads.
+        have. The short version: your photos and closet are stored on your device.
+        If you sign in with Apple, we also keep an account on our server with your
+        name, email and a text-only copy of your closet details (section 2A). Other
+        data leaves your device only for the services listed in this policy: AI
+        photo processing after you accept the in-app notice (section 4), weather
+        (section 5), purchases (section 8), anonymous usage statistics (section 9)
+        and, on the free plan, ads (section 6). Premium removes ads.
       </p>
 
       <h2>1. Summary</h2>
       <ul>
-        <li>We do not run user accounts or a user database. Your closet is stored on your device.</li>
+        <li>Signing in with Apple creates an account on our server. It holds your name, email and closet details as text, never your photos. You can delete it in the App.</li>
         <li>We do not sell your data and we do not use your photos to train AI models.</li>
         <li>Photos are first analyzed on your device. After you accept the AI notice in the App, a photo or garment crop is sent to our server and processed by AI models from Google, OpenAI, Black Forest Labs and Meta, run through Cloudflare. Our server does not keep your original photo.</li>
         <li>Subscriptions are processed by Apple and managed through RevenueCat. We never see your payment details.</li>
@@ -29,22 +31,52 @@ const englishContent = `
       </ul>
 
       <h2>2. Data stored on your device</h2>
-      <p>The following is saved locally by the App and is not transmitted to us:</p>
+      <p>The following is saved locally by the App. It is not sent to us, except for the account data listed in section 2A:</p>
       <ul>
         <li><strong>Closet items:</strong> the photos, cut-outs and enhanced images of your clothes, their detected colors, matched Wada color, category and the date added.</li>
-        <li><strong>Style profile:</strong> favorite colors, skin tone and undertone, if you choose to enter them. They are used only on your device to rank outfit suggestions and are never sent to our server or to AI providers.</li>
-        <li><strong>Sign-in details:</strong> if you use Sign in with Apple, the name and email address Apple shares with the App are kept on your device to show your profile. If you continue as a guest, nothing is stored.</li>
+        <li><strong>Style profile:</strong> favorite colors, skin tone and undertone, if you choose to enter them. They are used to rank outfit suggestions. Skin tone and undertone are never sent to our server or to AI providers. Favorite colors are saved to your account if you sign in.</li>
+        <li><strong>Sign-in details:</strong> if you use Sign in with Apple, the name and email address Apple shares with the App are kept on your device to show your profile and are saved to your account (section 2A). Guest sessions from earlier versions of the App have no account.</li>
         <li><strong>Planner data:</strong> saved outfits, the outfits you plan or log for each day, wear statistics, and trip and packing lists. A small snapshot (today's plan and images) is shared with the App's widget through an App Group on your device.</li>
         <li><strong>Preferences and counters:</strong> appearance mode, onboarding progress, whether you accepted the AI notice, weather setting, daily upload and enhancement counters, and counters that limit how often full-screen ads appear.</li>
-        <li><strong>Pending enhancements:</strong> if an AI enhancement cannot finish (for example offline), the photo needed to retry it is kept on your device until it is processed or you delete the item or your profile.</li>
+        <li><strong>Pending enhancements:</strong> if an AI enhancement cannot finish (for example offline), the photo needed to retry it is kept on your device until it is processed or you delete the item or your account.</li>
         <li><strong>Reminders:</strong> if you turn on reminders and allow notifications, the App schedules local notifications on your device. They use no server and send no data to us.</li>
         <li><strong>Weather cache:</strong> the last weather result and a rounded location (about 1 km precision, with the city name).</li>
         <li><strong>Backups:</strong> if you export a backup file, it is created on your device and goes only where you save or share it.</li>
       </ul>
       <p>
-        Deleting an item, deleting your profile in the App, or uninstalling the App
-        removes this data from your device. Because we do not hold a copy, we
-        cannot recover it for you.
+        Deleting an item, deleting your account in the App, or uninstalling the App
+        removes this data from your device. Uninstalling or signing out does not
+        delete your server account. The App cannot restore your closet from the
+        server, so we cannot recover it for you.
+      </p>
+
+      <h2>2A. Your account</h2>
+      <p>
+        When you sign in with Apple, the App creates an account on our server, which
+        runs on Cloudflare (Workers and the D1 database). We collect this data
+        electronically, from Apple's sign-in response and from the App
+        automatically. If you signed in with an earlier version, the account is
+        created only when you choose to connect it on the Profile screen.
+      </p>
+      <p>We keep:</p>
+      <ul>
+        <li><strong>Identity:</strong> the user code Apple gives the App, your name and email address (or Apple's private relay address) if Apple shares them, and the dates of account creation and last sign-in.</li>
+        <li><strong>Sign-in records:</strong> a one-way hash of your session key (valid for 90 days, extended with use) and your Apple refresh token, stored encrypted and used to revoke the App's access when you delete your account.</li>
+        <li><strong>Closet details:</strong> for each item its identifier, category, colors, source, favorite mark and date; saved outfit names and the items in them; planned and worn days; style preference, persona, goal and favorite colors.</li>
+      </ul>
+      <p>
+        <strong>Not sent to your account:</strong> photos, cut-outs, enhanced images,
+        notes, skin tone, undertone, hair or eye color, and trip lists. The App
+        uploads the closet details after sign-in and when it moves to the
+        background. We use them only to run your account, not for advertising.
+      </p>
+      <p>
+        <strong>Deleting your account:</strong> choose "Delete Account" in the App.
+        This deletes the account and its data from our live database and asks Apple
+        to revoke the App's access. Copies may remain in database recovery history
+        for up to 30 days. We also delete the account if Apple tells us you revoked
+        the App's access or deleted your Apple Account. If you can no longer use the
+        App, or you were signed out before deleting, email us and we will delete it.
       </p>
 
       <h2>3. Camera and photo library</h2>
@@ -73,7 +105,7 @@ const englishContent = `
       <ul>
         <li>a hash (fingerprint) of each image, the garment category, type and colors,</li>
         <li>your App Store transaction identifier, if you have Premium, so our server can check your plan with Apple and count your quota,</li>
-        <li>a device-integrity proof from Apple's App Attest service, which contains a random key identifier created for this App on your device. It does not identify you personally.</li>
+        <li>a device-integrity proof from Apple's App Attest service, which contains a random key identifier created for this App on your device. On its own it does not identify you; account requests send it together with your session.</li>
       </ul>
       <p>
         <strong>What is kept:</strong> our server does not store your original photo,
@@ -116,7 +148,7 @@ const englishContent = `
         responsible for having the right to use the photos you upload. If you do not
         want photos to leave your device, do not accept the AI notice; you can then
         still add clothes, but only on-device cut-outs are used. To withdraw your
-        acceptance later, delete your profile in the App or contact us.
+        acceptance later, delete your account in the App or contact us.
       </p>
 
       <h2>5. Weather and location</h2>
@@ -216,12 +248,14 @@ const englishContent = `
         </thead>
         <tbody>
           <tr><td>Photos (photo, garment crops, cut-outs)</td><td>After you accept the AI notice; originals not stored</td><td>App functionality</td><td>No</td><td>No</td></tr>
-          <tr><td>Device ID (App Attest key identifier)</td><td>When AI features are used</td><td>App functionality, abuse prevention</td><td>No</td><td>No</td></tr>
-          <tr><td>Purchase history and user ID</td><td>Yes, through Apple and RevenueCat</td><td>App functionality (Premium)</td><td>Yes, to your Apple sign-in</td><td>No</td></tr>
+          <tr><td>Device ID (App Attest key identifier)</td><td>When AI or account features are used</td><td>App functionality, abuse prevention</td><td>Yes</td><td>No</td></tr>
+          <tr><td>Purchase history and user ID</td><td>Yes, through Apple and RevenueCat</td><td>App functionality (Premium)</td><td>Yes, to your account</td><td>No</td></tr>
           <tr><td>Product interaction (usage signals)</td><td>Yes, anonymous, through TelemetryDeck</td><td>Analytics</td><td>No</td><td>No</td></tr>
           <tr><td>Advertising data (ad identifier, ad interactions)</td><td>By Google AdMob on the free plan</td><td>Third-party advertising</td><td>No</td><td>Yes, only if you allow tracking</td></tr>
           <tr><td>Approximate location</td><td>Sent to Apple WeatherKit only if you enable weather; not stored on our servers</td><td>App functionality</td><td>No</td><td>No</td></tr>
-          <tr><td>Contact info (name, email)</td><td>No; Sign in with Apple details stay on your device</td><td>-</td><td>-</td><td>No</td></tr>
+          <tr><td>Contact info (name, email)</td><td>Yes, if you sign in with Apple</td><td>App functionality (account)</td><td>Yes</td><td>No</td></tr>
+          <tr><td>User ID (Apple user code, account identifier)</td><td>Yes, if you sign in with Apple</td><td>App functionality</td><td>Yes</td><td>No</td></tr>
+          <tr><td>Other user content (closet details, outfits, wear log, style preferences)</td><td>Yes, if you sign in with Apple</td><td>App functionality</td><td>Yes</td><td>No</td></tr>
         </tbody>
       </table>
 
@@ -229,7 +263,7 @@ const englishContent = `
       <p>We share data only with the providers needed to run the features above:</p>
       <ul>
         <li><strong>Apple</strong> (App Store, StoreKit, Sign in with Apple, App Attest, WeatherKit): <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">privacy policy</a></li>
-        <li><strong>Cloudflare</strong> (our server, Workers AI, AI Gateway, storage): <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">privacy policy</a></li>
+        <li><strong>Cloudflare</strong> (our server, account database, Workers AI, AI Gateway, storage): <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">privacy policy</a></li>
         <li><strong>Google</strong> (Gemini and image models through Cloudflare; AdMob advertising and consent form): <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a></li>
         <li><strong>OpenAI</strong> (image model through Cloudflare): <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener noreferrer">privacy policy</a></li>
         <li><strong>Black Forest Labs</strong> (FLUX) and <strong>Meta</strong> (Llama), open models run by Cloudflare; they do not receive your data directly.</li>
@@ -249,13 +283,14 @@ const englishContent = `
 
       <h2>12. Retention and deletion</h2>
       <p>
-        On-device data stays until you delete it or uninstall the App. Server-side
-        data is limited to what section 4 describes (from about one hour up to about
-        400 days, depending on the record). RevenueCat keeps purchase records as
-        long as needed for subscription management and legal obligations. You can
-        ask us to delete server data related to you by email; since it is keyed to
-        hashes and random identifiers, please include the approximate date of use
-        and, for Premium, your purchase receipt so we can locate it.
+        On-device data stays until you delete it or uninstall the App. Account data
+        is kept until the account is deleted (section 2A). Other server records are
+        described in section 4 (from about one hour up to about 400 days,
+        depending on the record). RevenueCat keeps purchase records as long as
+        needed for subscription management and legal obligations. You can ask us to
+        delete server data related to you by email. Records not tied to your account
+        are keyed to hashes and random identifiers, so please include the
+        approximate date of use and, for Premium, your purchase receipt.
       </p>
 
       <h2>13. Security</h2>
@@ -289,7 +324,7 @@ const englishContent = `
       </p>
       <p>
         Our legal bases are: performance of the service you request (GDPR Art.
-        6(1)(b), KVKK Art. 5(2)(c)) for AI processing, purchases and app features;
+        6(1)(b), KVKK Art. 5(2)(c)) for your account, AI processing, purchases and app features;
         our legitimate interests in security, abuse prevention and improving the App
         (GDPR Art. 6(1)(f), KVKK Art. 5(2)(f)); legal obligations; and your consent
         where required (ad tracking and Google's consent form). Withdrawing consent
@@ -326,7 +361,7 @@ const englishContent = `
 `;
 
 const turkishContent = `
-      <p><strong>Son Güncelleme:</strong> 5 Aralık 2026<br />
+      <p><strong>Son Güncelleme:</strong> 7 Aralık 2026<br />
       <strong>Geliştirici ve veri sorumlusu:</strong> İbrahim Atmaca (bireysel geliştirici, Türkiye)<br />
       <strong>İletişim:</strong> <a href="mailto:ibrahim.atmaca61@hotmail.com">ibrahim.atmaca61@hotmail.com</a></p>
 
@@ -334,11 +369,14 @@ const turkishContent = `
         Wada Closet ("Uygulama", "biz"), kıyafetlerinizi Sanzo Wada'nın renk
         kombinasyonlarıyla eşleştiren bir dijital gardırop uygulamasıdır. Bu
         politika, Uygulamanın hangi verileri neden işlediğini, kimlere aktardığını
-        ve elinizdeki seçenekleri açıklar. Kısaca: gardırobunuz cihazınızda kalır.
-        Veriler cihazınızdan yalnızca bu politikada sayılan hizmetler için çıkar:
-        uygulama içi bildirimi kabul ettikten sonra yapay zekâ ile fotoğraf işleme
-        (4. bölüm), satın alımlar (8. bölüm), anonim kullanım istatistikleri
-        (9. bölüm) ve ücretsiz planda reklamlar (6. bölüm). Premium reklamları kaldırır.
+        ve elinizdeki seçenekleri açıklar. Kısaca: fotoğraflarınız ve gardırobunuz
+        cihazınızda saklanır. Apple ile giriş yaparsanız sunucumuzda adınız, e-postanız
+        ve gardırop bilgilerinizin yalnızca metin olan bir kopyasıyla bir hesap da
+        tutarız (2A bölümü). Diğer veriler cihazınızdan yalnızca bu politikada
+        sayılan hizmetler için çıkar: uygulama içi bildirimi kabul ettikten sonra
+        yapay zekâ ile fotoğraf işleme (4. bölüm), hava durumu (5. bölüm), satın
+        alımlar (8. bölüm), anonim kullanım istatistikleri (9. bölüm) ve ücretsiz
+        planda reklamlar (6. bölüm). Premium reklamları kaldırır.
       </p>
       <p>
         Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) madde 10
@@ -347,7 +385,7 @@ const turkishContent = `
 
       <h2>1. Özet</h2>
       <ul>
-        <li>Kullanıcı hesabı veya kullanıcı veritabanı işletmiyoruz. Gardırobunuz cihazınızda saklanır.</li>
+        <li>Apple ile giriş, sunucumuzda bir hesap oluşturur. Hesapta adınız, e-postanız ve metin olarak gardırop bilgileriniz tutulur; fotoğraflarınız tutulmaz. Hesabı Uygulamadan silebilirsiniz.</li>
         <li>Verilerinizi satmayız ve fotoğraflarınızı yapay zekâ modeli eğitmek için kullanmayız.</li>
         <li>Fotoğraflar önce cihazınızda analiz edilir. Uygulamadaki yapay zekâ bildirimini kabul ettikten sonra bir fotoğraf veya kıyafet kırpımı sunucumuza gönderilir ve Cloudflare üzerinden çalıştırılan Google, OpenAI, Black Forest Labs ve Meta modelleriyle işlenir. Sunucumuz orijinal fotoğrafınızı saklamaz.</li>
         <li>Abonelikler Apple tarafından işlenir ve RevenueCat ile yönetilir. Ödeme bilgilerinizi görmeyiz.</li>
@@ -357,22 +395,54 @@ const turkishContent = `
       </ul>
 
       <h2>2. Cihazınızda saklanan veriler</h2>
-      <p>Aşağıdakiler Uygulama tarafından yerel olarak saklanır ve bize iletilmez:</p>
+      <p>Aşağıdakiler Uygulama tarafından yerel olarak saklanır. 2A bölümünde sayılan hesap verileri dışında bize iletilmez:</p>
       <ul>
         <li><strong>Gardırop parçaları:</strong> kıyafetlerinizin fotoğrafları, kesitleri ve iyileştirilmiş görselleri, bulunan renkler, eşleşen Wada rengi, kategori ve eklenme tarihi.</li>
-        <li><strong>Stil profili:</strong> girmeyi seçerseniz sevdiğiniz renkler, ten tonu ve alt ton. Yalnızca cihazınızda kombin önerilerini sıralamak için kullanılır; sunucumuza veya yapay zekâ sağlayıcılarına hiç gönderilmez.</li>
-        <li><strong>Giriş bilgileri:</strong> Apple ile giriş yaparsanız Apple'ın Uygulamayla paylaştığı ad ve e-posta, profilinizi göstermek için cihazınızda tutulur. Misafir olarak devam ederseniz hiçbir şey saklanmaz.</li>
+        <li><strong>Stil profili:</strong> girmeyi seçerseniz sevdiğiniz renkler, ten tonu ve alt ton. Kombin önerilerini sıralamak için kullanılır. Ten tonu ve alt ton sunucumuza veya yapay zekâ sağlayıcılarına hiç gönderilmez. Giriş yaparsanız sevdiğiniz renkler hesabınıza kaydedilir.</li>
+        <li><strong>Giriş bilgileri:</strong> Apple ile giriş yaparsanız Apple'ın Uygulamayla paylaştığı ad ve e-posta, profilinizi göstermek için cihazınızda tutulur ve hesabınıza kaydedilir (2A bölümü). Uygulamanın eski sürümlerinden kalan misafir oturumlarının hesabı yoktur.</li>
         <li><strong>Planlayıcı verileri:</strong> kayıtlı kombinler, günlere planladığınız veya kaydettiğiniz kombinler, giyim istatistikleri ile seyahat ve bavul listeleri. Bugünün planı ve görselleri içeren küçük bir özet, cihazınızdaki bir App Group üzerinden widget ile paylaşılır.</li>
         <li><strong>Tercihler ve sayaçlar:</strong> görünüm modu, karşılama ilerlemesi, yapay zekâ bildirimini kabul edip etmediğiniz, hava durumu ayarı, günlük yükleme ve iyileştirme sayaçları ile tam ekran reklam sıklığını sınırlayan sayaçlar.</li>
-        <li><strong>Bekleyen iyileştirmeler:</strong> bir yapay zekâ iyileştirmesi tamamlanamazsa (örneğin çevrimdışıyken), yeniden denemek için gereken fotoğraf işlenene ya da parçayı veya profilinizi silene kadar cihazınızda tutulur.</li>
+        <li><strong>Bekleyen iyileştirmeler:</strong> bir yapay zekâ iyileştirmesi tamamlanamazsa (örneğin çevrimdışıyken), yeniden denemek için gereken fotoğraf işlenene ya da parçayı veya hesabınızı silene kadar cihazınızda tutulur.</li>
         <li><strong>Hatırlatmalar:</strong> hatırlatmaları açar ve bildirim izni verirseniz Uygulama cihazınızda yerel bildirimler planlar. Sunucu kullanmaz ve bize veri göndermez.</li>
         <li><strong>Hava durumu önbelleği:</strong> son hava durumu sonucu ve yuvarlanmış konum (yaklaşık 1 km hassasiyet, şehir adıyla).</li>
         <li><strong>Yedekler:</strong> yedek dosyası dışa aktarırsanız cihazınızda oluşturulur ve yalnızca sizin kaydettiğiniz veya paylaştığınız yere gider.</li>
       </ul>
       <p>
-        Bir parçayı silmek, Uygulama içinde profilinizi silmek veya Uygulamayı
-        kaldırmak bu verileri cihazınızdan siler. Bir kopyasını tutmadığımız için
-        bu verileri sizin için geri getiremeyiz.
+        Bir parçayı silmek, Uygulama içinde hesabınızı silmek veya Uygulamayı
+        kaldırmak bu verileri cihazınızdan siler. Uygulamayı kaldırmak veya çıkış
+        yapmak sunucudaki hesabınızı silmez. Uygulama gardırobunuzu sunucudan geri
+        yükleyemediği için bu verileri sizin için geri getiremeyiz.
+      </p>
+
+      <h2>2A. Hesabınız</h2>
+      <p>
+        Apple ile giriş yaptığınızda Uygulama, Cloudflare üzerinde çalışan
+        sunucumuzda (Workers ve D1 veritabanı) bir hesap oluşturur. Bu veriler
+        elektronik ortamda, Apple'ın giriş yanıtından ve Uygulamadan otomatik
+        yollarla toplanır. Eski bir sürümle giriş yaptıysanız hesap, yalnızca Profil
+        ekranından bağlamayı seçtiğinizde oluşturulur.
+      </p>
+      <p>Tuttuklarımız:</p>
+      <ul>
+        <li><strong>Kimlik ve iletişim:</strong> Apple'ın Uygulamaya verdiği kullanıcı kodu, Apple paylaşırsa adınız, soyadınız ve e-posta adresiniz (veya Apple'ın gizli aktarma adresi), hesabın oluşturulma ve son giriş tarihi.</li>
+        <li><strong>Oturum kayıtları:</strong> oturum anahtarınızın tek yönlü özeti (90 gün geçerli, kullandıkça uzar) ve hesabınızı sildiğinizde Uygulamanın erişimini iptal etmek için şifreli saklanan Apple yenileme jetonu.</li>
+        <li><strong>Gardırop bilgileri:</strong> her parçanın kimliği, kategorisi, renkleri, kaynağı, favori işareti ve tarihi; kayıtlı kombin adları ve içindeki parçalar; planlanan ve giyilen günler; stil tercihi, persona, hedef ve sevdiğiniz renkler.</li>
+      </ul>
+      <p>
+        <strong>Hesabınıza gönderilmeyenler:</strong> fotoğraflar, kesitler,
+        iyileştirilmiş görseller, notlar, ten tonu, alt ton, saç ve göz rengi,
+        seyahat listeleri. Uygulama gardırop bilgilerini girişten sonra ve arka
+        plana geçerken gönderir. Bunları yalnızca hesabınızı işletmek için
+        kullanırız, reklam için kullanmayız.
+      </p>
+      <p>
+        <strong>Hesabı silme:</strong> Uygulamada "Hesabı Sil" seçeneğini kullanın.
+        Hesap ve verileri canlı veritabanımızdan silinir ve Apple'dan Uygulamanın
+        erişimini iptal etmesi istenir. Veritabanı kurtarma geçmişinde kopyalar 30
+        güne kadar kalabilir. Apple, erişimi kaldırdığınızı veya Apple Hesabınızı
+        sildiğinizi bildirirse de hesabı sileriz. Uygulamayı artık
+        kullanamıyorsanız veya silmeden önce oturumunuz kapandıysa bize e-posta
+        gönderin, hesabı silelim.
       </p>
 
       <h2>3. Kamera ve fotoğraf arşivi</h2>
@@ -402,7 +472,7 @@ const turkishContent = `
       <ul>
         <li>her görselin özeti (hash), parça kategorisi, türü ve renkleri,</li>
         <li>Premium'unuz varsa, sunucumuzun planınızı Apple ile doğrulaması ve hakkınızı sayması için App Store işlem kimliğiniz,</li>
-        <li>Apple'ın App Attest hizmetinden cihaz bütünlüğü kanıtı. Bu kanıt, bu Uygulama için cihazınızda üretilen rastgele bir anahtar kimliği içerir ve sizi kişisel olarak tanımlamaz.</li>
+        <li>Apple'ın App Attest hizmetinden cihaz bütünlüğü kanıtı. Bu kanıt, bu Uygulama için cihazınızda üretilen rastgele bir anahtar kimliği içerir. Tek başına sizi tanımlamaz; hesap isteklerinde oturumunuzla birlikte gönderilir.</li>
       </ul>
       <p>
         <strong>Ne saklanır:</strong> sunucumuz gönderdiğiniz orijinal fotoğrafı,
@@ -448,7 +518,7 @@ const turkishContent = `
         olmaktan siz sorumlusunuz. Fotoğraflarınızın cihazınızdan çıkmasını
         istemiyorsanız yapay zekâ bildirimini kabul etmeyin; kıyafet eklemeye
         devam edebilirsiniz, ancak yalnızca cihazdaki kesitler kullanılır. Kabulünüzü
-        daha sonra geri almak için Uygulamada profilinizi silin veya bize yazın.
+        daha sonra geri almak için Uygulamada hesabınızı silin veya bize yazın.
       </p>
 
       <h2>5. Hava durumu ve konum</h2>
@@ -554,12 +624,14 @@ const turkishContent = `
         </thead>
         <tbody>
           <tr><td>Fotoğraflar (fotoğraf, parça kırpımları, kesitler)</td><td>Yapay zekâ bildirimini kabul ettikten sonra; orijinaller saklanmaz</td><td>Uygulama işlevselliği</td><td>Hayır</td><td>Hayır</td></tr>
-          <tr><td>Cihaz kimliği (App Attest anahtar kimliği)</td><td>Yapay zekâ özellikleri kullanıldığında</td><td>Uygulama işlevselliği, kötüye kullanımı önleme</td><td>Hayır</td><td>Hayır</td></tr>
-          <tr><td>Satın alma geçmişi ve kullanıcı kimliği</td><td>Evet, Apple ve RevenueCat üzerinden</td><td>Uygulama işlevselliği (Premium)</td><td>Evet, Apple girişinize</td><td>Hayır</td></tr>
+          <tr><td>Cihaz kimliği (App Attest anahtar kimliği)</td><td>Yapay zekâ veya hesap özellikleri kullanıldığında</td><td>Uygulama işlevselliği, kötüye kullanımı önleme</td><td>Evet</td><td>Hayır</td></tr>
+          <tr><td>Satın alma geçmişi ve kullanıcı kimliği</td><td>Evet, Apple ve RevenueCat üzerinden</td><td>Uygulama işlevselliği (Premium)</td><td>Evet, hesabınıza</td><td>Hayır</td></tr>
           <tr><td>Ürün etkileşimi (kullanım sinyalleri)</td><td>Evet, anonim, TelemetryDeck üzerinden</td><td>Analiz</td><td>Hayır</td><td>Hayır</td></tr>
           <tr><td>Reklam verisi (reklam kimliği, reklam etkileşimleri)</td><td>Ücretsiz planda Google AdMob tarafından</td><td>Üçüncü taraf reklamcılık</td><td>Hayır</td><td>Evet, yalnızca izlemeye izin verirseniz</td></tr>
           <tr><td>Yaklaşık konum</td><td>Yalnızca hava durumunu açarsanız Apple WeatherKit'e gönderilir; sunucularımızda saklanmaz</td><td>Uygulama işlevselliği</td><td>Hayır</td><td>Hayır</td></tr>
-          <tr><td>İletişim bilgisi (ad, e-posta)</td><td>Hayır; Apple ile giriş bilgileri cihazınızda kalır</td><td>-</td><td>-</td><td>Hayır</td></tr>
+          <tr><td>İletişim bilgisi (ad, e-posta)</td><td>Evet, Apple ile giriş yaparsanız</td><td>Uygulama işlevselliği (hesap)</td><td>Evet</td><td>Hayır</td></tr>
+          <tr><td>Kullanıcı kimliği (Apple kullanıcı kodu, hesap kimliği)</td><td>Evet, Apple ile giriş yaparsanız</td><td>Uygulama işlevselliği</td><td>Evet</td><td>Hayır</td></tr>
+          <tr><td>Diğer kullanıcı içeriği (gardırop bilgileri, kombinler, giyim günlüğü, stil tercihleri)</td><td>Evet, Apple ile giriş yaparsanız</td><td>Uygulama işlevselliği</td><td>Evet</td><td>Hayır</td></tr>
         </tbody>
       </table>
 
@@ -567,7 +639,7 @@ const turkishContent = `
       <p>Verileri yalnızca yukarıdaki özellikleri çalıştırmak için gereken sağlayıcılarla paylaşırız:</p>
       <ul>
         <li><strong>Apple</strong> (App Store, StoreKit, Apple ile giriş, App Attest, WeatherKit): <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">gizlilik politikası</a></li>
-        <li><strong>Cloudflare</strong> (sunucumuz, Workers AI, AI Gateway, depolama): <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">gizlilik politikası</a></li>
+        <li><strong>Cloudflare</strong> (sunucumuz, hesap veritabanı, Workers AI, AI Gateway, depolama): <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">gizlilik politikası</a></li>
         <li><strong>Google</strong> (Cloudflare üzerinden Gemini ve görsel modelleri; AdMob reklamları ve onay formu): <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">gizlilik politikası</a></li>
         <li><strong>OpenAI</strong> (Cloudflare üzerinden görsel modeli): <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener noreferrer">gizlilik politikası</a></li>
         <li><strong>Black Forest Labs</strong> (FLUX) ve <strong>Meta</strong> (Llama): Cloudflare tarafından çalıştırılan açık modeller; verilerinizi doğrudan almazlar.</li>
@@ -586,13 +658,14 @@ const turkishContent = `
 
       <h2>12. Saklama ve silme</h2>
       <p>
-        Cihazdaki veriler siz silene veya Uygulamayı kaldırana kadar kalır. Sunucu
-        tarafındaki veriler 4. bölümde anlatılanlarla sınırlıdır (kayda göre yaklaşık
-        bir saatten yaklaşık 400 güne kadar). RevenueCat, satın alma kayıtlarını
-        abonelik yönetimi ve yasal yükümlülükler için gerektiği sürece tutar. Size
-        ait sunucu verilerinin silinmesini e-posta ile isteyebilirsiniz; veriler özet
-        ve rastgele kimliklerle anahtarlandığı için bulabilmemiz adına yaklaşık
-        kullanım tarihini ve Premium için satın alma makbuzunuzu ekleyin.
+        Cihazdaki veriler siz silene veya Uygulamayı kaldırana kadar kalır. Hesap
+        verileri hesap silinene kadar saklanır (2A bölümü). Diğer sunucu kayıtları
+        4. bölümde anlatılır (kayda göre yaklaşık bir saatten yaklaşık 400 güne
+        kadar). RevenueCat, satın alma kayıtlarını abonelik yönetimi ve yasal
+        yükümlülükler için gerektiği sürece tutar. Size ait sunucu verilerinin
+        silinmesini e-posta ile isteyebilirsiniz. Hesabınıza bağlı olmayan kayıtlar
+        özet ve rastgele kimliklerle anahtarlandığı için yaklaşık kullanım tarihini
+        ve Premium için satın alma makbuzunuzu ekleyin.
       </p>
 
       <h2>13. Güvenlik</h2>
@@ -625,7 +698,7 @@ const turkishContent = `
         araçlarını da kullanabilirsiniz.
       </p>
       <p>
-        Hukuki dayanaklarımız: yapay zekâ ile işleme, satın alımlar ve uygulama
+        Hukuki dayanaklarımız: hesabınız, yapay zekâ ile işleme, satın alımlar ve uygulama
         özellikleri için talep ettiğiniz hizmetin sunulması (KVKK m. 5/2-c, GDPR m.
         6(1)(b)); güvenlik, kötüye kullanımı önleme ve Uygulamayı geliştirmedeki
         meşru menfaatlerimiz (KVKK m. 5/2-f, GDPR m. 6(1)(f)); yasal yükümlülükler
