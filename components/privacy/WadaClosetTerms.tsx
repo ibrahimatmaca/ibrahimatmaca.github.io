@@ -2,7 +2,7 @@ import React from 'react';
 import KidTalesLegalLayout from './KidTalesLegalLayout';
 
 const englishContent = `
-      <p><strong>Last Updated:</strong> November 12, 2026<br />
+      <p><strong>Last Updated:</strong> December 7, 2026<br />
       <strong>Developer:</strong> İbrahim Atmaca (individual developer, Türkiye)<br />
       <strong>Contact:</strong> <a href="mailto:ibrahim.atmaca61@hotmail.com">ibrahim.atmaca61@hotmail.com</a></p>
 
@@ -147,8 +147,8 @@ const englishContent = `
         excluded, it is limited to the amount you paid for the App in the 12 months
         before the claim. This does not limit liability for intent, gross
         negligence, death or personal injury, or any liability that cannot be
-        limited under mandatory law. Because your closet is stored only on your
-        device, back up your device or use the App's backup export; we cannot restore lost data.
+        limited under mandatory law. Because your closet is stored on your
+        device and cannot be restored from our server, back up your device or use the App's backup export; we cannot restore lost data.
       </p>
 
       <h2>11. Termination</h2>
@@ -179,7 +179,7 @@ const englishContent = `
 `;
 
 const turkishContent = `
-      <p><strong>Son Güncelleme:</strong> 12 Kasım 2026<br />
+      <p><strong>Son Güncelleme:</strong> 7 Aralık 2026<br />
       <strong>Geliştirici:</strong> İbrahim Atmaca (bireysel geliştirici, Türkiye)<br />
       <strong>İletişim:</strong> <a href="mailto:ibrahim.atmaca61@hotmail.com">ibrahim.atmaca61@hotmail.com</a></p>
 
@@ -322,7 +322,7 @@ const turkishContent = `
         sorumluluğumuz, talepten önceki 12 ayda Uygulama için ödediğiniz tutarla
         sınırlıdır. Bu sınır; kast, ağır kusur, ölüm veya bedensel zarar ya da emredici
         hukuk uyarınca sınırlandırılamayan sorumluluklar için geçerli değildir.
-        Gardırobunuz yalnızca cihazınızda saklandığı için cihazınızı yedekleyin veya Uygulamanın yedek dışa aktarımını kullanın;
+        Gardırobunuz cihazınızda saklandığı ve sunucumuzdan geri yüklenemediği için cihazınızı yedekleyin veya Uygulamanın yedek dışa aktarımını kullanın;
         kaybolan verileri geri getiremeyiz.
       </p>
 
