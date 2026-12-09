@@ -2,7 +2,7 @@ import React from 'react';
 import KidTalesLegalLayout from './KidTalesLegalLayout';
 
 const englishContent = `
-      <p><strong>Last Updated:</strong> December 7, 2026<br />
+      <p><strong>Last Updated:</strong> December 9, 2026<br />
       <strong>Developer and data controller:</strong> İbrahim Atmaca (individual developer, Türkiye)<br />
       <strong>Contact:</strong> <a href="mailto:ibrahim.atmaca61@hotmail.com">ibrahim.atmaca61@hotmail.com</a></p>
 
@@ -23,7 +23,7 @@ const englishContent = `
       <ul>
         <li>Signing in with Apple creates an account on our server. It holds your name, email and closet details as text, never your photos. You can delete it in the App.</li>
         <li>We do not sell your data and we do not use your photos to train AI models.</li>
-        <li>Photos are first analyzed on your device. After you accept the AI notice in the App, a photo or garment crop is sent to our server and processed by AI models from Google, OpenAI, Black Forest Labs, Meta and Microsoft, run through Cloudflare. Our server does not keep your original photo.</li>
+        <li>Photos are first analyzed on your device, and faces and backgrounds are removed there before anything is uploaded. After you accept the AI notice in the App, a photo or garment crop is sent to our server and processed by AI models from Google, OpenAI, Black Forest Labs, Meta and Microsoft, run through Cloudflare. Our server does not keep your original photo.</li>
         <li>Subscriptions are processed by Apple and managed through RevenueCat. We never see your payment details.</li>
         <li>We collect anonymous usage statistics with TelemetryDeck to improve the App. They are not linked to your identity and are not used for tracking or advertising.</li>
         <li>The free plan shows ads from Google AdMob, which may use an advertising identifier only if you allow tracking.</li>
@@ -96,9 +96,22 @@ const englishContent = `
         server, which runs on Cloudflare, for two purposes:
       </p>
       <ul>
-        <li><strong>Separating garments:</strong> a reduced photo of the person or outfit you photographed (at most 768 px) is sent so that Google's Gemini model can identify the pieces you are wearing, their category, color family and position.</li>
+        <li><strong>Separating garments:</strong> a reduced photo of the person or outfit you photographed (at most 768 px), with the background and any face or head already painted flat gray on your device (see below), is sent so that Google's Gemini model can identify the pieces you are wearing, their category, color family and position.</li>
         <li><strong>Product images:</strong> for each saved garment, a crop of that garment (at most 1024 px) and its cut-out are sent so that an image model can draw a clean product-style picture. OpenAI's image model is used; if it fails, Google's image model is tried. Requests that do not go to OpenAI's model (for example from older versions of the App) use the Black Forest Labs FLUX model; in that case a Microsoft ResNet-50 classifier may check that the cut-out shows a garment, and a small crop may be sent to Meta's Llama vision model only to detect colors. Enhancements run automatically for saved pieces within your monthly allowance.</li>
       </ul>
+      <p>
+        <strong>Faces and backgrounds stay on your device.</strong> Before a photo
+        showing a person is sent, the App uses Apple's Vision framework on your
+        device to find the person, paints everything except the person's clothes
+        flat gray, and removes the face and head. The garment crops sent for
+        product images are masked the same way. If the App cannot find a head but
+        can see shoulders, it sends only a cut-out of the garment pixels, or
+        nothing. If the on-device person check fails, or a face or person is found
+        in a photo that should show only a garment, nothing is sent for that photo
+        and it is processed on your device only. Our server cannot verify this
+        itself; with each request the App declares that the image was prepared this
+        way, and the declaration is covered by the signed request.
+      </p>
       <p>Together with the images, the App sends:</p>
       <ul>
         <li>a hash (fingerprint) of each image, the garment category, type and colors,</li>
@@ -356,7 +369,7 @@ const englishContent = `
 `;
 
 const turkishContent = `
-      <p><strong>Son Güncelleme:</strong> 7 Aralık 2026<br />
+      <p><strong>Son Güncelleme:</strong> 9 Aralık 2026<br />
       <strong>Geliştirici ve veri sorumlusu:</strong> İbrahim Atmaca (bireysel geliştirici, Türkiye)<br />
       <strong>İletişim:</strong> <a href="mailto:ibrahim.atmaca61@hotmail.com">ibrahim.atmaca61@hotmail.com</a></p>
 
@@ -382,7 +395,7 @@ const turkishContent = `
       <ul>
         <li>Apple ile giriş, sunucumuzda bir hesap oluşturur. Hesapta adınız, e-postanız ve metin olarak gardırop bilgileriniz tutulur; fotoğraflarınız tutulmaz. Hesabı Uygulamadan silebilirsiniz.</li>
         <li>Verilerinizi satmayız ve fotoğraflarınızı yapay zekâ modeli eğitmek için kullanmayız.</li>
-        <li>Fotoğraflar önce cihazınızda analiz edilir. Uygulamadaki yapay zekâ bildirimini kabul ettikten sonra bir fotoğraf veya kıyafet kırpımı sunucumuza gönderilir ve Cloudflare üzerinden çalıştırılan Google, OpenAI, Black Forest Labs, Meta ve Microsoft modelleriyle işlenir. Sunucumuz orijinal fotoğrafınızı saklamaz.</li>
+        <li>Fotoğraflar önce cihazınızda analiz edilir; yüzler ve arka plan, hiçbir şey yüklenmeden önce orada kaldırılır. Uygulamadaki yapay zekâ bildirimini kabul ettikten sonra bir fotoğraf veya kıyafet kırpımı sunucumuza gönderilir ve Cloudflare üzerinden çalıştırılan Google, OpenAI, Black Forest Labs, Meta ve Microsoft modelleriyle işlenir. Sunucumuz orijinal fotoğrafınızı saklamaz.</li>
         <li>Abonelikler Apple tarafından işlenir ve RevenueCat ile yönetilir. Ödeme bilgilerinizi görmeyiz.</li>
         <li>Uygulamayı geliştirmek için TelemetryDeck ile anonim kullanım istatistikleri toplarız. Bunlar kimliğinize bağlanmaz, izleme veya reklam için kullanılmaz.</li>
         <li>Ücretsiz plan, yalnızca izlemeye izin verirseniz reklam kimliği kullanabilen Google AdMob reklamları gösterir.</li>
@@ -456,9 +469,22 @@ const turkishContent = `
         amaçla kullanır:
       </p>
       <ul>
-        <li><strong>Parçaları ayırma:</strong> fotoğrafladığınız kişinin veya kombinin küçültülmüş fotoğrafı (en çok 768 px), Google'ın Gemini modelinin üzerinizdeki parçaları, kategorilerini, renk ailelerini ve konumlarını belirlemesi için gönderilir.</li>
+        <li><strong>Parçaları ayırma:</strong> fotoğrafladığınız kişinin veya kombinin, arka planı ile yüzü ve başı cihazınızda düz griye boyanmış küçültülmüş fotoğrafı (en çok 768 px; aşağıya bakın), Google'ın Gemini modelinin üzerinizdeki parçaları, kategorilerini, renk ailelerini ve konumlarını belirlemesi için gönderilir.</li>
         <li><strong>Ürün görselleri:</strong> kaydedilen her parça için o parçanın kırpımı (en çok 1024 px) ve kesiti, bir görsel modelinin temiz bir ürün görseli çizmesi için gönderilir. OpenAI'nin görsel modeli kullanılır; başarısız olursa Google'ın görsel modeli denenir. OpenAI modeline gitmeyen istekler (örneğin Uygulamanın eski sürümlerinden gelenler) Black Forest Labs FLUX modelini kullanır; bu durumda bir Microsoft ResNet-50 sınıflandırıcısı kesitin bir kıyafet gösterip göstermediğini denetleyebilir ve yalnızca renk tespiti için küçük bir kırpım Meta'nın Llama görsel modeline gönderilebilir. İyileştirmeler, aylık hakkınız içinde kaydedilen parçalar için otomatik çalışır.</li>
       </ul>
+      <p>
+        <strong>Yüzler ve arka plan cihazınızda kalır.</strong> Bir kişiyi gösteren
+        fotoğraf gönderilmeden önce Uygulama, cihazınızda Apple'ın Vision çerçevesiyle
+        kişiyi bulur, kişinin kıyafetleri dışındaki her şeyi düz griye boyar ve yüzü
+        ile başı siler. Ürün görselleri için gönderilen parça kırpımları da aynı
+        şekilde maskelenir. Uygulama baş bulamaz ama omuzları görürse yalnızca
+        kıyafet piksellerinden oluşan bir kesit gönderir ya da hiçbir şey göndermez.
+        Cihazdaki kişi denetimi başarısız olursa veya yalnızca bir kıyafet
+        göstermesi gereken fotoğrafta yüz ya da kişi bulunursa, o fotoğraf için hiçbir
+        şey gönderilmez ve yalnızca cihazınızda işlenir. Sunucumuz bunu kendisi
+        doğrulayamaz; Uygulama her istekte görselin bu şekilde hazırlandığını beyan
+        eder ve bu beyan imzalı isteğin kapsamındadır.
+      </p>
       <p>Görsellerle birlikte Uygulama şunları gönderir:</p>
       <ul>
         <li>her görselin özeti (hash), parça kategorisi, türü ve renkleri,</li>
