@@ -193,6 +193,12 @@ const pages = [
     description: 'Terms of use for Pozita: Pose Guide Camera, including subscriptions, free trial and single pose purchases. English and Turkish.',
     url: `${SITE}/pozita-terms`,
   },
+  {
+    file: 'lumoth-privacy.html',
+    title: 'Lumoth Privacy Policy | İbrahim Atmaca',
+    description: 'Privacy policy for Lumoth: Lantern Leap: on-device and iCloud progress, Game Center, purchases, and Google AdMob ads and consent.',
+    url: `${SITE}/lumoth-privacy`,
+  },
 ];
 
 function seoHead(page) {
